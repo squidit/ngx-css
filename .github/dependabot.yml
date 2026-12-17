@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Só PRs de vulnerabilidade: o zero desliga os de versão e não afeta os de segurança.
+    open-pull-requests-limit: 0
+    # Junta as correções num PR só, em vez de um por pacote.
+    groups:
+      seguranca:
+        applies-to: security-updates
+        patterns:
+          - "*"
